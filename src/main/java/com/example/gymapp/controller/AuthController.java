@@ -1,6 +1,5 @@
 package com.example.gymapp.controller;
-import com.example.gymapp.dto.LoginRequest;
-import com.example.gymapp.dto.UserRegistrationRequest;
+
 import com.example.gymapp.entity.User;
 import com.example.gymapp.repository.UserRepo;
 import com.example.gymapp.service.AuthService;
@@ -10,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -37,7 +37,7 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody LoginRequest loginRequest) {
+    public String login(@RequestBody User loginRequest) {
         boolean authenticated = authService.authenticate(
                 loginRequest.getEmail(),
                 loginRequest.getPassword()
@@ -56,14 +56,14 @@ public class AuthController {
 
     @PostMapping(value="/register",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     public ResponseEntity<String> register(
-            @RequestPart("user") UserRegistrationRequest request,
+            @RequestPart("user")  User user,
             @RequestPart("faceImage") MultipartFile imageFile
     ) {
-        authService.registerUser(request, imageFile);
+        authService.registerUser(user, imageFile);
         return ResponseEntity.ok("User registered successfully");
     }
     @GetMapping("/me")
-    public Optional<User> getUser(@RequestParam String email) {
-        return userRepo.findByEmail(email);
+    public List<User> getUser(@RequestParam String email) {
+        return Collections.singletonList(userRepo.findByEmail(email));
     }
 }

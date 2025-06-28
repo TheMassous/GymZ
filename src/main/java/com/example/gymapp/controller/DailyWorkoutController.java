@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @CrossOrigin(origins = "*")
 @RestController
@@ -24,7 +25,7 @@ public class DailyWorkoutController {
     public ResponseEntity<?> saveWorkout(
             @RequestParam String email,
             @RequestParam int day,
-            @RequestBody List<Long> workoutIds
+            @RequestBody Set<Long> workoutIds
     ) {
         return ResponseEntity.ok(dailyWorkoutService.saveDailyWorkout(email, day, workoutIds));
     }

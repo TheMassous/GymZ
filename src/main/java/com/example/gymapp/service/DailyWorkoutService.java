@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 @Service
 public class DailyWorkoutService {
@@ -25,8 +26,8 @@ public class DailyWorkoutService {
         this.userRepo = userRepo;
     }
 
-    public DailyWorkout saveDailyWorkout(String email, int day, List<Long> workoutIds) {
-        User user = userRepo.findByEmail(email).orElseThrow();
+    public DailyWorkout saveDailyWorkout(String email, int day, Set<Long> workoutIds) {
+        User user = userRepo.findByEmail(email);
         List<Workout> workouts = workoutRepository.findAllById(workoutIds);
 
         DailyWorkout dw = dailyWorkoutRepository.findByUserAndDay(user, day);
@@ -39,7 +40,7 @@ public class DailyWorkoutService {
     }
 
     public List<Workout> getWorkoutsForDay(String email, int dayOfWeek) {
-        User user = userRepo.findByEmail(email).orElseThrow();
+        User user = userRepo.findByEmail(email);
         DailyWorkout dailyWorkout = dailyWorkoutRepository.findByUserAndDay(user, dayOfWeek);
         return dailyWorkout != null ? dailyWorkout.getWorkouts() : new ArrayList<>();
     }

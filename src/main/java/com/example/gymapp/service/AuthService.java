@@ -1,22 +1,17 @@
 package com.example.gymapp.service;
 
-
-import com.example.gymapp.dto.UserRegistrationRequest;
 import com.example.gymapp.entity.User;
 import com.example.gymapp.repository.UserRepo;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import javax.management.relation.Role;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 
 @Service
 public class AuthService {
@@ -30,41 +25,67 @@ public class AuthService {
     }
 
     public List<User> getAllMembers() {
-        return userRepository.findByRole("MEMBER");
+        List<User> users = new ArrayList<>();
+        for (User user : userRepository.findAll()) {
+            if(user.getRole().equals("MEMBER"))
+                users.add(user);
+        }
+        return users;
     }
 
     public List<User> getAllAdmins() {
-        return userRepository.findByRole("ADMIN");
+        List<User> users = new ArrayList<>();
+        for (User user : userRepository.findAll()) {
+            if(user.getRole().equals("ADMIN"))
+                users.add(user);
+        }
+        return users;
     }
 
+    public List<User> getAllTrainers() {
+        List<User> users = new ArrayList<>();
+        for (User user : userRepository.findAll()) {
+            if(user.getRole().equals("TRAINER"))
+                users.add(user);
+        }
+        return users;
+    }
+
+
+
     public boolean authenticate(String email, String password) {
-        return userRepository.findByEmail(email)
-                .map(user -> passwordEncoder.matches(password, user.getPassword())).orElse(false);
+        User user = userRepository.findByEmail(email);
+        if (user == null) return false;
+        return passwordEncoder.matches(password, user.getPassword());
+
+//
+//
+//                userRepository.findByEmail(email).stream().map(user -> passwordEncoder.matches(password, user.getPassword())).findFirst().orElse(false);
     }
 
     public User addUser(User user) {
         return userRepository.save(user);
     }
 
-    public void registerUser(UserRegistrationRequest request, MultipartFile imageFile) {
+    public void registerUser(User user, MultipartFile imageFile) {
         // 1. Validate role
-        String role = request.getRole().toUpperCase();
-
+        String role = user.getRole() != null ? user.getRole() : "MEMBER";
         // 2. Hash password (we can add encoder later)
-        String hashedPassword = passwordEncoder.encode(request.getPassword()); // TODO: hash later
+        String hashedPassword = passwordEncoder.encode(user.getPassword()); // TODO: hash later
 
         // 3. Save image
         String fileName = saveImageToDisk(imageFile);
 
-        // 4. Create and save user
-        User user = new User();
-        user.setFullName(request.getName());
-        user.setEmail(request.getEmail());
-        user.setPassword(hashedPassword);
-        user.setRole(role);
-        user.setFaceImagePath(fileName); // You'll need to add this field
 
-        userRepository.save(user);
+        // 4. Create and save user
+        User user2 = new User();
+        user2.setFullName(user.getFullName());
+        user2.setEmail(user.getEmail());
+        user2.setPassword(hashedPassword);
+        user2.setRole(role);
+        user2.setFaceImagePath(fileName); // You'll need to add this field
+
+        userRepository.save(user2);
     }
 
     private String saveImageToDisk(MultipartFile file) {
