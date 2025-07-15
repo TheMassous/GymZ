@@ -4,9 +4,11 @@ import com.example.gymapp.entity.ClassSession;
 import com.example.gymapp.service.ClassSessionService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
 
+@CrossOrigin(origins = "*")
 @RestController
 @RequestMapping("/api/classes")
 public class ClassSessionController {
@@ -55,6 +57,24 @@ public class ClassSessionController {
         service.unenrollUser(classId, email);
         return ResponseEntity.ok("Unenrolled");
     }
+
+    @GetMapping("/{id}/photos")
+    public ResponseEntity<List<String>> getClassPhotos(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getClassPhotos(id));
+    }
+
+    @PostMapping("/{id}/photos")
+    public ResponseEntity<String> addClassPhoto(@PathVariable Long id, @RequestParam("file") MultipartFile file) {
+        String photoUrl = service.addClassPhoto(id, file);
+        return ResponseEntity.ok(photoUrl);
+    }
+
+    @DeleteMapping("/{id}/photos/{photoUrl:.+}")
+    public ResponseEntity<Void> deleteClassPhoto(@PathVariable Long id, @PathVariable String photoUrl) {
+        service.deleteClassPhoto(id, photoUrl);
+        return ResponseEntity.ok().build();
+    }
+
 
 
 

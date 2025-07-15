@@ -6,6 +6,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -104,5 +105,52 @@ public class AuthService {
         }
     }
 
+    public void updateFullName(String email, String fullName) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) throw new RuntimeException("User not found");
+        user.setFullName(fullName);
+        userRepository.save(user);
+    }
+
+    public void updatePassword(String email, String rawPassword) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) throw new RuntimeException("User not found");
+        String hashedPassword = passwordEncoder.encode(rawPassword);
+        user.setPassword(hashedPassword);
+        userRepository.save(user);
+    }
+
+    public void updateImage(String email, MultipartFile imageFile) {
+        User user = userRepository.findByEmail(email);
+        if (user == null) throw new RuntimeException("User not found");
+
+        // Create a Path object for the upload directory
+        Path uploadDir = Paths.get("uploads/images");
+        try {
+            // Create directories if they don't exist
+            Files.createDirectories(uploadDir);
+
+            // Generate unique filename
+            String filename = UUID.randomUUID() + "_" + imageFile.getOriginalFilename();
+
+            // Create complete file path
+            Path destinationFile = uploadDir.resolve(filename);
+
+            // Save the file using Files.copy
+            Files.copy(
+                    imageFile.getInputStream(),
+                    destinationFile,
+                    StandardCopyOption.REPLACE_EXISTING
+            );
+
+            // Update user's image path in database
+            user.setFaceImagePath(destinationFile.toString().replace("uploads\\images\\",""));
+            userRepository.save(user);
+
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to store image: " + e.getMessage(), e);
+        }
+    }
 }
+
 

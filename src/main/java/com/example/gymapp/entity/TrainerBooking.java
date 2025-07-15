@@ -1,12 +1,14 @@
 package com.example.gymapp.entity;
 
 import jakarta.persistence.*;
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.time.LocalDateTime;
 
 @Entity
+@Data
 public class TrainerBooking {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -24,6 +26,9 @@ public class TrainerBooking {
     @JoinColumn(name = "trainer_id")
     private User trainer;
 
+    @Getter
+    @Setter
+    private boolean accepted;
 
     @Getter
     @Setter

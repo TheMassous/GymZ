@@ -66,4 +66,5 @@ public class AuthController {
     public List<User> getUser(@RequestParam String email) {
         return Collections.singletonList(userRepo.findByEmail(email));
     }
+
 }

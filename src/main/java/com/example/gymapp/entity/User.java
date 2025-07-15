@@ -1,19 +1,18 @@
 package com.example.gymapp.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.*;
-
 
 @Entity
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
 @Table(name="user")
-public class User{
-
+@JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+public class User {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -27,10 +26,11 @@ public class User{
     private String password;
     private String faceImagePath;
 
-
+    @JsonIgnore
     @OneToMany(mappedBy = "user")
     private List<DailyWorkout> dailyWorkouts = new ArrayList<>();
 
+    @JsonIgnore
     @ManyToMany(mappedBy = "enrolledUsers")
     private List<ClassSession> classSessions = new ArrayList<>();
 

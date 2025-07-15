@@ -21,6 +21,7 @@ public class ClassSession {
     @Setter
     @Getter
     private String title;
+    
     @Setter
     @Getter
     private String description;
@@ -28,6 +29,7 @@ public class ClassSession {
     @Setter
     @Getter
     private LocalDateTime startTime;
+    
     @Setter
     @Getter
     private LocalDateTime endTime;
@@ -38,5 +40,8 @@ public class ClassSession {
     @Setter
     private Set<User> enrolledUsers = new HashSet<>();
 
-
+    @ElementCollection
+    @Getter
+    @Setter
+    private List<String> photos = new ArrayList<>();
 }

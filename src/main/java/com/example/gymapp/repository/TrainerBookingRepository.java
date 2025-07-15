@@ -10,4 +10,5 @@ import java.util.List;
 public interface TrainerBookingRepository extends JpaRepository<TrainerBooking, Long> {
     List<TrainerBooking> findByMember(User member);
     List<TrainerBooking> findByTrainer(User trainer);
+    List<TrainerBooking> findByTrainerEmailAndAccepted(String trainerEmail, boolean accepted);
 }
