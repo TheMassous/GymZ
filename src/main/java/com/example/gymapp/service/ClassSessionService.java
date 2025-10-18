@@ -20,10 +20,12 @@ public class ClassSessionService {
     private final ClassSessionRepository classRepo;
     private final UserRepo userRepo;
     private final String uploadDir = "uploads/faces/";
+    private final NotificationService notificationService;
 
-    public ClassSessionService(ClassSessionRepository classRepo, UserRepo userRepo) {
+    public ClassSessionService(ClassSessionRepository classRepo, UserRepo userRepo, NotificationService notificationService) {
         this.classRepo = classRepo;
         this.userRepo = userRepo;
+        this.notificationService = notificationService;
     }
 
     public ClassSession create(ClassSession request) {
@@ -45,6 +47,11 @@ public class ClassSessionService {
         ClassSession session = classRepo.findById(classId).stream().findFirst().orElseThrow();
         session.getEnrolledUsers().add(user);
         classRepo.save(session);
+
+        String title = "Class booked: " + session.getTitle() ;
+        String description = "Your class is scheduled at " + session.getStartTime();
+
+        notificationService.createNotification(email, title, description);
     }
 
 

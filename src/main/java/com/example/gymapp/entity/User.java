@@ -51,4 +51,9 @@ public class User {
         trainerBookings.add(booking);
         booking.setTrainer(this);
     }
+
+    public User orElseThrow() {
+        return Optional.ofNullable(this)
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
+    }
 }
