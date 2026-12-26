@@ -1,0 +1,32 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: gymz # local use only
+      MYSQL_DATABASE: gymx
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-pgymz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 5m # the first start creates the database
+
+  api:
+    build: .
+    environment:
+      DB_URL: jdbc:mysql://db:3306/gymx?serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: root
+      DB_PASSWORD: gymz
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db:
+  uploads:
