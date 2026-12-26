@@ -29,7 +29,7 @@ I designed and built it on my own (app, API and database) during my internship a
 
 <table>
 <tr>
-<td width="25%" valign="top"><img src="docs/images/qr-code.webp" alt="The QR code of a member, with access granted"><br><b>Opens the door.</b> Each member has a QR code. Access depends on an active membership.</td>
+<td width="25%" valign="top"><img src="docs/images/qr-code.webp" alt="The QR code of a member, with access granted"><br><b>Opens the door.</b> Each member has a QR code that refreshes regularly. Access depends on an active membership.</td>
 <td width="25%" valign="top"><img src="docs/images/ai-plan.webp" alt="The form of the AI workout generator"><br><b>Plans the week.</b> A pretrained AI model fills it from the goal, the level and the days chosen.</td>
 <td width="25%" valign="top"><img src="docs/images/classes.webp" alt="A dance class with its schedule and remaining places"><br><b>Books classes.</b> Members see the schedule and the places left, then enroll.</td>
 <td width="25%" valign="top"><img src="docs/images/dashboard.webp" alt="The admin dashboard with the number of members, trainers and bookings"><br><b>Runs the gym.</b> Admins follow users, memberships and bookings.</td>
@@ -42,6 +42,7 @@ I designed and built it on my own (app, API and database) during my internship a
 flowchart LR
     APP["Mobile app<br/>Flutter"] <--> API["REST API<br/>Spring Boot"]
     API <--> DB[("MySQL")]
+    API <--> AI["Workout generator<br/>pretrained AI model"]
     API <--> FILES["Uploaded pictures"]
 ```
 
