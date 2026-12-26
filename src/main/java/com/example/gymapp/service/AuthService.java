@@ -65,6 +65,7 @@ public class AuthService {
     }
 
     public User addUser(User user) {
+        user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
@@ -125,7 +126,7 @@ public class AuthService {
         if (user == null) throw new RuntimeException("User not found");
 
         // Create a Path object for the upload directory
-        Path uploadDir = Paths.get("uploads/images");
+        Path uploadDir = Paths.get("uploads/faces");
         try {
             // Create directories if they don't exist
             Files.createDirectories(uploadDir);
@@ -144,7 +145,7 @@ public class AuthService {
             );
 
             // Update user's image path in database
-            user.setFaceImagePath(destinationFile.toString().replace("uploads\\images\\",""));
+            user.setFaceImagePath(filename);
             userRepository.save(user);
 
         } catch (IOException e) {

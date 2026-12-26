@@ -35,7 +35,7 @@ public class MembershipController {
         return ResponseEntity.ok(membership);
     }
 
-    @GetMapping("/check-access/{userId}")
+    @GetMapping("/check-access/{userEmail}")
     public ResponseEntity<Map<String, Object>> checkUserAccess(@PathVariable String userEmail) {
         boolean hasAccess = membershipService.checkUserAccess(userEmail);
         Map<String, Object> response = Map.of(

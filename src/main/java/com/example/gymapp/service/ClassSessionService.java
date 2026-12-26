@@ -70,6 +70,7 @@ public class ClassSessionService {
 
     public void delete(Long id) {
         ClassSession session = classRepo.findById(id).orElseThrow();
+        classRepo.delete(session);
     }
 
 
@@ -92,6 +93,7 @@ public class ClassSessionService {
             // Generate unique filename
             String filename = UUID.randomUUID().toString() + "_" + file.getOriginalFilename();
             Path filePath = Paths.get(uploadDir + filename);
+            Files.createDirectories(filePath.getParent());
 
             // Save file
             Files.copy(file.getInputStream(), filePath);

@@ -27,6 +27,10 @@ public class MembershipService {
         LocalDateTime endDate = startDate.plusDays(type.getDays());
 
         Membership membership = new Membership();
+        membership.setUser(user);
+        membership.setType(type);
+        membership.setStartDate(startDate);
+        membership.setEndDate(endDate);
         return membershipRepository.save(membership);
     }
 

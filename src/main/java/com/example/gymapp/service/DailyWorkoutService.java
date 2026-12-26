@@ -45,9 +45,15 @@ public class DailyWorkoutService {
         return dailyWorkout != null ? dailyWorkout.getWorkouts() : new ArrayList<>();
     }
 
-    public void addWorkoutToDay(int dayOfWeek, Long workoutId) {
+    public void addWorkoutToDay(String email, int dayOfWeek, Long workoutId) {
+        User user = userRepo.findByEmail(email);
         Workout workout = workoutRepository.findById(workoutId).orElseThrow(() -> new RuntimeException("Workout not found"));
-        DailyWorkout dailyWorkout = dailyWorkoutRepository.findByDay(dayOfWeek).stream().findFirst().orElse(new DailyWorkout());
+        DailyWorkout dailyWorkout = dailyWorkoutRepository.findByUserAndDay(user, dayOfWeek);
+        if (dailyWorkout == null) {
+            dailyWorkout = new DailyWorkout();
+            dailyWorkout.setUser(user);
+            dailyWorkout.setDay(dayOfWeek);
+        }
         dailyWorkout.getWorkouts().add(workout);
         dailyWorkoutRepository.save(dailyWorkout);
     }

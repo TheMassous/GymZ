@@ -38,8 +38,8 @@ public class DailyWorkoutController {
     }
 
     @PostMapping("/add")
-    public void addWorkoutToDay(@PathVariable int dayOfWeek, @RequestBody Long workoutId) {
-        dailyWorkoutService.addWorkoutToDay(dayOfWeek, workoutId);
+    public void addWorkoutToDay(@RequestParam String email, @RequestParam int dayOfWeek, @RequestBody Long workoutId) {
+        dailyWorkoutService.addWorkoutToDay(email, dayOfWeek, workoutId);
     }
 
 

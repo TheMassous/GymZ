@@ -1,5 +1,6 @@
 package com.example.gymapp.entity;
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.*;
@@ -23,6 +24,7 @@ public class User {
     private String role;
 
     @Getter
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY) // never sent back by the API
     private String password;
     private String faceImagePath;
 
